@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AKIN-TECH | Phone Repair</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6f8;
+    color: #171717;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #0b0f14;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #d8b43b;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d8b43b;
+}
+
+/* HERO */
+.hero {
+    min-height: 680px;
+    background:
+        linear-gradient(rgba(5,8,12,0.82), rgba(5,8,12,0.88)),
+        radial-gradient(circle at center, #303740, #090c10);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid #d8b43b;
+    color: #d8b43b;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 80px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #d8b43b;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #d5d8dc;
+    max-width: 650px;
+    margin: auto;
+}
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #d8b43b;
+    color: #111;
+}
+
+.btn-primary:hover {
+    background: #f0cd55;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #111;
+}
+
+/* GENERAL */
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.section-title span {
+    color: #c39f28;
+}
+
+.section-title p {
+    color: #666;
+}
+
+/* SERVICES */
+.services {
+    background: white;
+}
+
+.service-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e4e5e7;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #666;
+}
+
+/* ABOUT */
+.about {
+    background: #f5f6f8;
+}
+
+.about-box {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 45px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.about-box p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* CONTACT */
+.contact {
+    background: #0b0f14;
+    color: white;
+}
+
+.contact .section-title p {
+    color: #aeb4bb;
+}
+
+.contact-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    padding: 30px 20px;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-card .icon {
+    font-size: 30px;
+}
+
+.contact-card h3 {
+    color: #d8b43b;
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    color: #ddd;
+}
+
+.contact-buttons {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* FOOTER */
+footer {
+    background: #06080b;
+    color: #888;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+footer strong {
+    color: #d8b43b;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .service-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+
+    .about-box {
+        padding: 30px 22px;
+    }
+}
+html { scroll-behavior: smooth; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AKIN-<span>TECH</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="badge">PROFESSIONAL PHONE REPAIR</div>
+
+        <h1>
+            Reliable Phone Repair.<br>
+            <span>Done Right.</span>
+        </h1>
+
+        <p>
+            Fast, reliable and professional phone repair services.
+            Screen replacement, battery replacement and more.
+        </p>
+
+        <div class="buttons">
+            <a class="btn btn-primary"
+               href="https://wa.me/2347034925421"
+               target="_blank">
+                Chat on WhatsApp
+            </a>
+
+            <a class="btn btn-outline"
+               href="tel:07034925421">
+                Call Now
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our <span>Services</span></h2>
+        <p>Professional repairs for your mobile devices.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Screen Replacement</h3>
+            <p>
+                Cracked or damaged screen?
+                We provide professional screen replacement.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔋</div>
+            <h3>Battery Replacement</h3>
+            <p>
+                Replace weak or damaged batteries
+                and get your phone working properly again.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Phone Repairs</h3>
+            <p>
+                Professional diagnosis and repair
+                for common phone problems.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>Why Choose <span>AKIN-TECH?</span></h2>
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            AKIN-TECH is a professional phone repair service
+            focused on quality workmanship, honest service
+            and fast turnaround times.
+        </p>
+
+        <br>
+
+        <p>
+            We are located in LATKAY, LUSADA,
+            ADO-ODO-OTA, OGUN STATE.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact <span>AKIN-TECH</span></h2>
+        <p>Ready to repair your phone? Get in touch today.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div class="icon">📞</div>
+            <h3>Phone</h3>
+            <p>07034925421</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="icon">📧</div>
+            <h3>Email</h3>
+            <p>abassayomidelateef@gmail.com</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="icon">📍</div>
+            <h3>Location</h3>
+            <p>LATKAY, LUSADA, ADO-ODO-OTA, OGUN STATE</p>
+        </div>
+
+    </div>
+
+    <div class="contact-buttons">
+
+        <a class="btn btn-primary"
+           href="https://wa.me/2347034925421"
+           target="_blank">
+            WhatsApp Us
+        </a>
+
+        <a class="btn btn-outline"
+           href="mailto:abassayomidelateef@gmail.com">
+            Send Email
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 <strong>AKIN-TECH PHONE TECHNICIAN</strong>.
+    All rights reserved.
+</footer>
+
+</body>
+</html>
